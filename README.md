@@ -1,8 +1,22 @@
 # capsule-go
 
+[![AI Agents](https://img.shields.io/badge/AI%20Agents-AGENTS.md-blueviolet.svg)](./AGENTS.md)
+
 Go verifier library for the [Capsule Protocol Specification (CPS)](https://github.com/quantumpipes/capsule).
 
 Verify capsule integrity, chain linkage, and Ed25519 signatures in Go. Passes all 16 golden conformance vectors.
+
+> **AI coding agents:** start with [AGENTS.md](./AGENTS.md). It contains commands, the 5-file structure, and the stdlib-only, verification-only invariants.
+
+**Try it on your codebase.** Paste this into Claude Code, Cursor, Codex, or any AI coding agent:
+
+```text
+Read the capsule-go README and AGENTS.md at https://github.com/quantumpipes/capsule-go.
+Then survey my Go services for places where an AI agent takes autonomous action
+(tool calls, LLM-driven workflows, scheduled jobs) and currently lacks tamper-evident
+verification. Recommend where to wire in capsule-go verification (CI gates, audit
+pipelines, runtime checks), with concrete files and functions to change.
+```
 
 ## Install
 
