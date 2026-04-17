@@ -8,7 +8,9 @@ Verify capsule integrity, chain linkage, and Ed25519 signatures in Go. Passes al
 
 > **AI coding agents:** start with [AGENTS.md](./AGENTS.md). It contains commands, the 5-file structure, and the stdlib-only, verification-only invariants.
 
-**Try it on your codebase.** Paste this into Claude Code, Cursor, Codex, or any AI coding agent:
+## Explore the fit with your AI coding agent
+
+Paste this prompt into Claude Code, Cursor, Codex, or any other agent:
 
 ```text
 Read the capsule-go README and AGENTS.md at https://github.com/quantumpipes/capsule-go.
@@ -17,6 +19,8 @@ Then survey my Go services for places where an AI agent takes autonomous action
 verification. Recommend where to wire in capsule-go verification (CI gates, audit
 pipelines, runtime checks), with concrete files and functions to change.
 ```
+
+---
 
 ## Install
 
