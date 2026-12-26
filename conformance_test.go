@@ -421,11 +421,42 @@ func TestCanonicalize_SolidusNotEscaped(t *testing.T) {
 }
 
 func TestCanonicalize_ControlCharEscaped(t *testing.T) {
-	m := map[string]any{"s": "tab\there"}
-	got := capsule.Canonicalize(m)
-	want := `{"s":"tab\u0009here"}`
+	m := map[string]any{"s": "a\bb\tc\nd\fe\rf\x01g"}
+	got, err := capsule.CanonicalizeStrict(m)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	want := `{"s":"a\bb\tc\nd\fe\rf\u0001g"}`
 	if got != want {
 		t.Errorf("control char escaping\nwant: %s\ngot:  %s", want, got)
+	}
+}
+
+func TestCanonicalizeStrict_RejectsInvalidNumbersAndSurrogates(t *testing.T) {
+	badNumbers := []string{"NaN", "Infinity", "-Infinity", "01", ".5", "5.", "+1"}
+	for _, num := range badNumbers {
+		m := map[string]any{"n": json.Number(num)}
+		if _, err := capsule.CanonicalizeStrict(m); err == nil {
+			t.Errorf("expected error for invalid JSON number %q", num)
+		}
+	}
+	if _, err := capsule.CanonicalizeStrict(map[string]any{"bad": string([]byte{0xff, 0xfe})}); err == nil {
+		t.Error("expected error for invalid UTF-8 bytes")
+	}
+}
+
+func TestCanonicalizeStrict_NormalizesNegativeZero(t *testing.T) {
+	m := map[string]any{
+		"execution": map[string]any{"duration_ms": json.Number("-0")},
+		"reasoning": map[string]any{"confidence": json.Number("-0.0")},
+	}
+	got, err := capsule.CanonicalizeStrict(m)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	want := `{"execution":{"duration_ms":0},"reasoning":{"confidence":0.0}}`
+	if got != want {
+		t.Errorf("negative zero normalization\nwant: %s\ngot:  %s", want, got)
 	}
 }
 
